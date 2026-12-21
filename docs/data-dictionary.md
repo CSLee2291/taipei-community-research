@@ -210,3 +210,22 @@
 | `updated_at` | datetime | 是 | 專案紀錄最後更新時間，使用 UTC ISO 8601。 | ISO 8601 |
 | `schema_version` | string | 是 | 此筆紀錄遵循的資料結構版本。 | — |
 | `notes` | string | 否 | 補充說明、限制或資料處理註記。 | — |
+
+## V2前瞻研究層（2026-12-21）
+
+上方六組歷史定義與資料不變。新增十組結構採2.0.0版本；完整欄位、型別、null規則及外鍵見[前瞻層資料字典](election2026-data-dictionary.md)。E01僅空白契約，不代表36里研究完成。
+
+| 資料集 | 分析單位與關聯 |
+| --- | --- |
+| VillageProfile | 穩定里實體、官方代碼及有效期間 |
+| VillageElection2026 | 2026官方當選結果，連結里主檔 |
+| VillageChiefTerm | 公職任期，連結里及選果；研究窗口不是任期 |
+| VillageChiefPolicy | 公報逐項原文，連結任期及分類 |
+| PolicyCategory | 服務主題受控分類，不是政治偏好 |
+| VillageCommunityMapping | 里與既有CommunityProfile的有證據關係 |
+| PolicySDGsMapping | 政見SDG潛在關聯，正式對應須人工審核 |
+| CommunityPolicyAlignment | 服務及合作可行性，不評候選人 |
+| CommunityServiceGap | 證據缺口、潛在缺口及確認服務不足 |
+| PolicyImplementation | 逐次實施觀察；承諾、核定、進行及完成分開 |
+
+來源登錄集中保存URL、發布者、文件日期、存取日、授權、快照與校驗；每列保存頁碼或定位。未知JSON為null、CSV為空白；穩定ID不得按名稱或排序重編。新發布層禁止合成資料列；正式統計另外要求verified／derived且人工approved，並依期間及證據用途篩選。地址所在里不自動變成服務範圍。

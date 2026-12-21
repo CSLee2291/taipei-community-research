@@ -1,8 +1,8 @@
 # 臺北市社區發展協會研究專案規格
 
-版本：1.0.1
+版本：2.0.0-e01（研究契約草案，尚未正式發布）
 
-更新日期：2026-08-03
+更新日期：2026-12-21
 
 適用範圍：Repository 全部研究、資料、程式、網站、Dashboard、報告與自動化
 
@@ -174,3 +174,15 @@ GitHub Pages 靜態網站必須：
 - README、CHANGELOG、ROADMAP 已更新；
 - 不含秘密、私人資料或未標示合成資料；
 - Release Notes 說明來源截止日、schema／模型版本與已知限制。
+
+## 13. V2：選舉2026與2027–2030前瞻層
+
+以上2023–2026歷史研究及證據限制不變。新增範圍為萬華區36里、登記協會、2026-11-28里長選果、官方公報政見、里與協會關係、服務缺口、SDG潛在關聯及合作機會。2027–2030是研究窗口，不推定法定任期。
+
+選果以官方結果及正式公告為主，政見以官方公報原文為準。承諾、核定、實施與完成分開；不由相似名稱、地址或座標推定服務區。第5節歷史成果SDG與新政策潛在關聯不能混算；第6節社區模型不得套用候選人，不評分或排名政治人物。
+
+新增VillageProfile、VillageElection2026、VillageChiefTerm、VillageChiefPolicy、PolicyCategory、VillageCommunityMapping、PolicySDGsMapping、CommunityPolicyAlignment、CommunityServiceGap、PolicyImplementation十組CSV、JSON及schema。沿用COM ID，新ID配置後永久保留；未知為null；來源保存URL、文件日、頁碼定位、存取日、授權與快照校驗。正式SDG及重要衍生判斷須人工審核；合成與未審資料不入正式統計。
+
+E01僅稽核、空白契約、驗證及後續規格。新表皆零筆；E02–E13未執行；完整工作樹驗證與人工審查仍是驗收門檻。官方入口找到不等於逐里研究完成。
+
+詳見[稽核](docs/research-audit-2026-12.md)、[前瞻方法](docs/election2026-methodology.md)、[新資料字典](docs/election2026-data-dictionary.md)與[E01–E13](docs/sprints/election2026/README.md)。AGENTS及手動工作流程保留，不新增排程外部蒐集；只提交分支與PR，不自動合併。
