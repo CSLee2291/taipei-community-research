@@ -4,6 +4,16 @@
 
 本 Repository 同時是研究資料庫、方法文件、互動式 Dashboard、公開網站與研究報告的單一版本來源。所有正式事實必須有可驗證來源；無法確認的資料維持空白並記錄限制，不使用 AI 推測補齊。
 
+## V2升級：E01程式驗證完成，待人工驗收
+
+2026-12-21新增2027–2030前瞻研究框架，保留2023–2026歷史資料。本輪只實作E01：現況稽核、十組空白CSV／JSON／schema、來源與TODO登錄、離線驗證器、30項正負測試，以及E02–E13規格。十組新表全部零筆，不代表36里選果、公報政見或政策成果已完成研究。
+
+[現況稽核](docs/research-audit-2026-12.md)區分名冊資料、政府核定、完成成果、合成示例、缺值與待人審事項。核定不等於完成，未匹配不等於沒有服務；新層不評分或排名候選人，正式SDG對應須人工審核。
+
+新入口：[研究方法](docs/election2026-methodology.md)、[十表資料字典](docs/election2026-data-dictionary.md)、[E01–E13規格](docs/sprints/election2026/README.md)、[驗證紀錄](docs/research-v2-validation-2026-12.md)。2026-12-22已在GitHub Actions完整checkout，以Python 3.12.16完成22項必要命令、30項Python測試與2項Dashboard測試；重製後tracked diff為空。修正只涉及CommunityActivities.json封套生成時間，50筆核定方案records不變。
+
+人工方法／隱私／資料契約審核仍待完成（TODO-E26-015）。另有38項npm依賴弱點警告，`npm audit --json`退出1，列TODO-E26-016供人工安全審查；CI成功不代表安全核准。PR #18保留Draft，不自動合併，E02–E13未執行。完整命令、固定提交、run及artifact證據見驗證紀錄。
+
 ## 目前成果
 
 - 以萬華區公所 2026-02-12 官方名冊確認 33 筆萬華區社區發展協會，並以社會局全市資料交叉比對其中 31 筆。
@@ -28,7 +38,7 @@
 | [`docs/activity-research.md`](docs/activity-research.md) | 2023–2026 活動查核與 33 協會覆蓋矩陣 |
 | [`docs/activity-statistics.md`](docs/activity-statistics.md) | 核定方案年度與類型統計 |
 | [`docs/evaluation-model.md`](docs/evaluation-model.md) | 可解釋評分模型與公平性護欄 |
-| [`docs/data-dictionary.md`](docs/data-dictionary.md) | 六組資料集欄位定義 |
+| [`docs/data-dictionary.md`](docs/data-dictionary.md) | 歷史六組與前瞻十組資料集定義 |
 | [`ROADMAP.md`](ROADMAP.md) | 目前進度與下一階段 |
 | [`CHANGELOG.md`](CHANGELOG.md) | 可追蹤的專案變更 |
 
@@ -77,3 +87,21 @@ npm run lint
 ## 授權
 
 本 Repository 原創程式與文件採 [MIT License](LICENSE)。第三方資料依其原始授權條款使用；MIT License 不會取代政府開放資料或其他來源的權利與歸屬要求。
+
+## 前瞻層驗證
+
+```bash
+python -m pip install -r research/requirements-election2026.txt
+python research/scripts/validate-election2026.py
+python -m unittest discover -s research/tests -p "test_election2026.py" -v
+```
+
+新驗證器檢查CSV／JSON、JSON Schema、主外鍵、來源校驗、合成隔離、人工審核狀態與證據語意，不取代上方歷史六表驗證。E02–E13尚未執行；研究蒐集仍須使用者手動授權，不新增排程外部蒐集。
+
+E01完整補驗入口（需Python 3.12及完整Git歷史）：
+
+```bash
+python research/scripts/run-e01-validation.py
+```
+
+執行器涵蓋前瞻層、歷史資料、靜態網站、Dashboard npm ci／test／lint／build及資料保留檢查，逐項保留命令與退出碼。獨立E01 workflow僅針對PR #18／指定分支驗證，保留既有手動研究workflow、不新增schedule，也不自動核准或合併。安全稽核是額外診斷，須人工處理其結果。

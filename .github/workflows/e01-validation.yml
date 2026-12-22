@@ -1,0 +1,70 @@
+name: E01 Full Checkout Validation
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: e01-validation-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    if: >-
+      (github.event_name == 'pull_request' &&
+       github.event.pull_request.number == 18 &&
+       github.event.pull_request.head.repo.full_name == github.repository &&
+       github.head_ref == 'agent/research-v2-election2026') ||
+      (github.event_name == 'workflow_dispatch' &&
+       github.ref == 'refs/heads/agent/research-v2-election2026')
+    name: Python 3.12 and complete E01 validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out exact research branch commit
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: '22.13.0'
+          cache: npm
+          cache-dependency-path: dashboard/package-lock.json
+      - name: Execute every E01 validation command and require a clean tracked diff
+        id: validation
+        run: python research/scripts/run-e01-validation.py
+      - name: Capture dependency audit for human review (non-gating diagnostic)
+        if: always() && steps.validation.outputs.log_directory != ''
+        working-directory: dashboard
+        env:
+          LOG_DIRECTORY: ${{ steps.validation.outputs.log_directory }}
+        run: |
+          set +e
+          npm audit --json > "$LOG_DIRECTORY/npm-audit.json"
+          audit_code=$?
+          set -e
+          printf '%s\n' "$audit_code" > "$LOG_DIRECTORY/npm-audit.exit-code.txt"
+          echo "npm audit --json EXIT_CODE=$audit_code"
+          echo "Dependency audit exit code: $audit_code (diagnostic only; human security review required)." >> "$GITHUB_STEP_SUMMARY"
+          if [ "$audit_code" -ne 0 ]; then
+            echo '::warning::Dependency audit returned a nonzero exit code. Inspect the artifact; this is not a security approval.'
+          fi
+      - name: Upload exact commands and validation logs
+        if: always() && steps.validation.outputs.log_directory != ''
+        uses: actions/upload-artifact@v7
+        with:
+          name: e01-validation-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ steps.validation.outputs.log_directory }}
+          retention-days: 14
+          if-no-files-found: error

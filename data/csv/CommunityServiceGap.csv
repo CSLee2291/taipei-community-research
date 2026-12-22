@@ -1,0 +1,1 @@
+gap_id,village_id,category_id,community_id,policy_id,period_start,period_end,gap_type,need_source_id,service_source_id,need_evidence_zh,service_evidence_zh,gap_summary_zh,measurement_value,measurement_unit,source_id,source_page,source_locator,record_status,data_quality_flag,is_example,review_status,reviewer_role,reviewed_on,todo_id,schema_version,created_at,updated_at,notes

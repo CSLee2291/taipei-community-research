@@ -1,0 +1,1 @@
+{"schema_version":"2.0.0","datasets":["VillageProfile","VillageElection2026","VillageChiefTerm","VillageChiefPolicy","PolicyCategory","VillageCommunityMapping","PolicySDGsMapping","CommunityPolicyAlignment","CommunityServiceGap","PolicyImplementation"],"historical_years":[2023,2026],"prospective_years":[2027,2030],"expected_villages":36,"id_policy":"配置後永久保留，不依名稱或排序重編；官方代碼另存。"}

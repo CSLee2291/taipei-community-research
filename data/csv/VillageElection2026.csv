@@ -1,0 +1,1 @@
+election_id,village_id,election_date,elected_name_zh,candidate_number,votes_received,result_status,announced_on,source_id,source_page,source_locator,record_status,data_quality_flag,is_example,review_status,reviewer_role,reviewed_on,todo_id,schema_version,created_at,updated_at,notes
