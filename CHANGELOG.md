@@ -4,6 +4,15 @@
 
 ## [尚未發布]
 
+### V2.0 E01補驗 — 2026-12-22
+
+- 以既有活動builder修正CommunityActivities.json封套generated_at為可重製固定值；50筆政府核定方案records及全部歷史來源不變，核定不等於完成。
+- 新增E01完整checkout驗證執行器與獨立唯讀workflow；既有八個workflow與手動研究流程不變，不新增排程外部蒐集。受限的一次性時間戳提交job完成後已移除，不保留寫入權限。
+- 在Python 3.12.16實際執行22項必要命令、30項Python測試、2項Dashboard測試、建置與lint，全部退出0；重製後tracked diff為空。三個工作流程於提交8b6deb9cae136415941e47fed180687131ca3057均成功，證據見驗證紀錄。
+- 明列額外npm audit診斷退出1及38項依賴弱點（1 low、17 moderate、16 high、4 critical）；未執行audit fix或改動套件鎖檔，不把CI成功當成安全核准。
+- 更新驗證文件、README、ROADMAP與E01規格；保留初次受阻歷程，TODO-E26-014解除、TODO-E26-015仍待人審，新增安全審查TODO-E26-016。
+- PR #18重新開啟並保留Draft；E02–E13未執行。未合併、未啟用auto-merge、未刪除工作分支。
+
 ### V2.0 E01 — 2026-12-21
 
 - 新增2026年12月現況稽核，區分既有名冊、50政府核定方案、未確認完成成果、合成示例、缺值與人工待審。
