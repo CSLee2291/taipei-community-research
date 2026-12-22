@@ -1,0 +1,43 @@
+name: Manual Source Review 2026-12-22
+
+# One-time execution for the user's explicit source-update request.
+# Remove this temporary trigger before merging this refresh PR.
+on:
+  pull_request:
+    types: [opened]
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  collect:
+    if: >-
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.head_ref == 'agent/source-refresh-20261222'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Collect public official sources for review only
+        env:
+          EVIDENCE: ${{ runner.temp }}/source-review-20261222
+        run: |
+          python research/scripts/collect-source-refresh-20261222.py --output "$EVIDENCE"
+          git bundle create "$EVIDENCE/repository.bundle" HEAD
+          git diff --exit-code HEAD
+      - name: Preserve source bytes, checksums and access failures
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: source-review-20261222-${{ github.run_id }}
+          path: ${{ runner.temp }}/source-review-20261222
+          retention-days: 14
+          if-no-files-found: error
