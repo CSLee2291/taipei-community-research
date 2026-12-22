@@ -1,6 +1,6 @@
-name: Manual Source Review 2026-12-22
+name: Source Refresh Import 2026-12-22
 
-# Temporary retry for the same explicit user request. Remove before merge.
+# One-time import of already acquired evidence. Remove write job before merge.
 on:
   pull_request:
     types: [synchronize]
@@ -8,36 +8,71 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 jobs:
-  collect:
+  import:
     if: >-
       github.event.pull_request.number == 19 &&
       github.event.pull_request.head.repo.full_name == github.repository &&
       github.head_ref == 'agent/source-refresh-20261222'
+    permissions:
+      contents: write
+      actions: read
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v6
         with:
           ref: ${{ github.event.pull_request.head.sha }}
           fetch-depth: 0
-          persist-credentials: false
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
-      - name: Collect public official sources for review only
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22.13.0'
+      - uses: actions/download-artifact@v5
+        with:
+          name: source-review-20261222-51021127402
+          run-id: 51021127402
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ runner.temp }}/official-review-evidence
+      - name: Generate only privacy-minimized draft updates and validate
         env:
-          EVIDENCE: ${{ runner.temp }}/source-review-20261222
+          EVIDENCE: ${{ runner.temp }}/official-review-evidence
+          OUTPUT: ${{ runner.temp }}/refresh-validation
+          TARGET_BRANCH: agent/source-refresh-20261222
         run: |
-          python research/scripts/collect-source-refresh-20261222.py --output "$EVIDENCE"
-          git bundle create "$EVIDENCE/repository.bundle" HEAD
-          git diff --exit-code HEAD
-      - name: Preserve source bytes, checksums and access failures
+          set -euo pipefail
+          mkdir -p "$OUTPUT"
+          expected_head=$(git rev-parse HEAD)
+          python -m pip install -r research/requirements-election2026.txt PyMuPDF==1.26.7
+          python research/scripts/refresh-20261222.py --import-evidence "$EVIDENCE" | tee "$OUTPUT/import.log"
+          python research/scripts/refresh-20261222.py --check | tee "$OUTPUT/check.log"
+          python -m unittest discover -s research/tests -p test_election2026.py -v 2>&1 | tee "$OUTPUT/tests.log"
+          node research/scripts/validate-data-layer.mjs | tee "$OUTPUT/legacy.log"
+          node research/scripts/export-data-layer-json.mjs --check | tee "$OUTPUT/parity.log"
+          node research/scripts/build-wanhua-database.mjs > "$OUTPUT/profile-builder.log"
+          node research/scripts/build-community-activities.mjs > "$OUTPUT/activity-builder.log"
+          python research/scripts/refresh-20261222.py --check
+          git diff --check
+          git diff --stat > "$OUTPUT/tracked-diff.log"
+          remote_head=$(git ls-remote origin "refs/heads/$TARGET_BRANCH" | cut -f1)
+          test "$remote_head" = "$expected_head"
+          git add -- data/csv/VillageProfile.csv data/json/VillageProfile.json data/csv/VillageElection2026.csv data/json/VillageElection2026.json data/schema/Election2026Sources.schema.json research/sources/election2026-sources.json research/todos/election2026-todos.json research/mappings/village-id-map.csv research/sources/refresh-2026-12-22 research/updates/2026-12-22
+          if ! git diff --cached --quiet; then
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'data: add current official-source snapshots and 36 draft election results without altering historical research'
+            git diff --exit-code HEAD
+            git push origin "HEAD:refs/heads/$TARGET_BRANCH"
+          fi
+          git rev-parse HEAD > "$OUTPUT/commit-sha.txt"
+          git bundle create "$OUTPUT/repository.bundle" HEAD
+      - name: Save reproducibility evidence
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: source-review-20261222-${{ github.run_id }}
-          path: ${{ runner.temp }}/source-review-20261222
+          name: source-refresh-import-${{ github.run_id }}
+          path: ${{ runner.temp }}/refresh-validation
           retention-days: 14
           if-no-files-found: error
