@@ -1,7 +1,9 @@
 # V2 E01驗證紀錄
 
-日期：2026-12-21。基線：`1bfd0e2043c2b624990eab575b11baff968e3644`。
+日期：2026-12-21（UTC；對應臺北2026-12-22）。基線：`1bfd0e2043c2b624990eab575b11baff968e3644`。
 環境：Python 3.13.5、jsonschema 4.26.0、referencing 0.37.0、Node.js 22.16.0。專案基準Python 3.12，本輪未在3.12重跑。
+
+本輪新增E01文件、`generated_on`、`accessed_on`與TODO建立日期採執行環境的UTC日曆日；日期值2026-12-21對應此次臺北2026-12-22的作業。官方文件日期、選舉日期及既有歷史來源日期保留原意，不作此換算。
 
 ## 已執行
 
@@ -22,6 +24,8 @@
 既有`validate-data-layer.mjs`及`export-data-layer-json.mjs --check`的實際執行嘗試均退出1：`MODULE_NOT_FOUND`，因部分工作區未取得這兩支原腳本。因此尚未檢驗歷史資料，不記為通過。完整checkout的兩個資料builder、整庫Markdown檢查及衍生資料git diff未完成，列TODO-E26-014。
 
 Dashboard與網站程式未修改；本輪未執行npm ci、npm test、npm run lint或網站完整建置，也沒有宣稱GitHub CI通過。建立PR後依授權停止；CI及維護者驗收仍需查看實際結果。
+
+上述通過結果來自本輪先前已實際執行的測試。最後核對時，容器中的暫存工作區已不可取得，重跑嘗試出現FileNotFoundError；因此未完成最後遠端提交的乾淨checkout重跑。遠端檔案與變更清單已透過GitHub連接器讀回核對，不能將此檢閱等同整庫測試通過。
 
 ## 完整checkout補跑
 
