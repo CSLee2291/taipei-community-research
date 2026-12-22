@@ -8,7 +8,6 @@ import hashlib
 from html.parser import HTMLParser
 import json
 from pathlib import Path
-import re
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -41,7 +40,7 @@ class Links(HTMLParser):
 class OfficialRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
         checked(newurl)
-        return super().redirect_request(req, fp, code, msg, headers, newurl)
+        return super().redirect_request(req, fp, code, msg, headers, urllib.parse.quote(newurl, safe=':/?&=%#+'))
 
 def checked(url):
     parsed = urllib.parse.urlparse(url)
@@ -58,7 +57,8 @@ def acquire(source, output):
     try:
         checked(url)
         opener = urllib.request.build_opener(OfficialRedirect())
-        request = urllib.request.Request(url, headers={'User-Agent': 'TaipeiCommunityResearch/2.0 (manual public-source verification)', 'Cache-Control': 'no-cache'})
+        request_url = urllib.parse.quote(url, safe=':/?&=%#+')
+        request = urllib.request.Request(request_url, headers={'User-Agent': 'TaipeiCommunityResearch/2.0 (manual public-source verification)', 'Cache-Control': 'no-cache'})
         with opener.open(request, timeout=30) as response:
             checked(response.url)
             content = response.read(MAX_BYTES + 1)
