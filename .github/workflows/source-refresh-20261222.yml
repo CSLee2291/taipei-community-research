@@ -1,10 +1,9 @@
 name: Manual Source Review 2026-12-22
 
-# One-time execution for the user's explicit source-update request.
-# Remove this temporary trigger before merging this refresh PR.
+# Temporary retry for the same explicit user request. Remove before merge.
 on:
   pull_request:
-    types: [opened]
+    types: [synchronize]
     branches: [main]
 
 permissions:
@@ -13,6 +12,7 @@ permissions:
 jobs:
   collect:
     if: >-
+      github.event.pull_request.number == 19 &&
       github.event.pull_request.head.repo.full_name == github.repository &&
       github.head_ref == 'agent/source-refresh-20261222'
     runs-on: ubuntu-latest
