@@ -1,0 +1,102 @@
+{
+  "checked_at": "2026-12-22T09:22:52.137636+00:00",
+  "historical_profiles": 33,
+  "latest_source_roster_rows": 32,
+  "record_review_status": "pending",
+  "changed_fields": [
+    {
+      "community_id": "COM-0001",
+      "field": "term_number",
+      "historical_value": 8,
+      "source_20260714_value": 9
+    },
+    {
+      "community_id": "COM-0001",
+      "field": "address_zh",
+      "historical_value": "長順街14巷1弄2號1樓",
+      "source_20260714_value": "環河南路二段280巷13號"
+    },
+    {
+      "community_id": "COM-0003",
+      "field": "term_number",
+      "historical_value": 8,
+      "source_20260714_value": 9
+    },
+    {
+      "community_id": "COM-0008",
+      "field": "address_zh",
+      "historical_value": "中華路二段364巷24弄40號",
+      "source_20260714_value": "中華路二段364巷22弄3號"
+    },
+    {
+      "community_id": "COM-0012",
+      "field": "term_number",
+      "historical_value": 5,
+      "source_20260714_value": 6
+    },
+    {
+      "community_id": "COM-0017",
+      "field": "address_zh",
+      "historical_value": "雙園街122巷14號3樓",
+      "source_20260714_value": "環河南路2段175巷3號1樓"
+    },
+    {
+      "community_id": "COM-0018",
+      "field": "term_number",
+      "historical_value": 8,
+      "source_20260714_value": 9
+    },
+    {
+      "community_id": "COM-0018",
+      "field": "address_zh",
+      "historical_value": "青年路178巷60號3樓",
+      "source_20260714_value": "青年路152巷30號9樓之1"
+    },
+    {
+      "community_id": "COM-0031",
+      "field": "term_number",
+      "historical_value": 3,
+      "source_20260714_value": 4
+    },
+    {
+      "community_id": "COM-0005",
+      "field": "address_zh",
+      "historical_value": "青年路66號地下室",
+      "source_20260714_value": "青年路66號4樓之3"
+    }
+  ],
+  "not_listed": [
+    {
+      "community_id": "COM-0027",
+      "association_name_zh": "臺北市萬華區忠德社區發展協會",
+      "latest_roster_status": "not_listed",
+      "organization_status": null,
+      "note_zh": "本次名冊未列入；沒有解散、停辦或無服務的證據。"
+    }
+  ],
+  "city_resource_unchanged": true,
+  "citywide_rows": 371,
+  "city_wanhua_rows": 31,
+  "draft_villages": 36,
+  "draft_election_winners": 36,
+  "downloaded_bulletins": 36,
+  "formal_election_records": 0,
+  "historical_approved_programs": 50,
+  "approved_programs_current_completeness": null,
+  "completed_activity_count": null,
+  "blocked_sources": [
+    {
+      "source_id": "approval-s115-p56",
+      "url": "https://www-ws.gov.taipei/Download.ashx?icon=..pdf&n=MTE15bm056S%2B5Y2A55m85bGV5Y%2BK5LqS5Yqp5YWx5aW96KOc5Yqp6KiI55Wr5bCI5qGI5LqU44CB5bCI5qGI5YWt5qC45a6a6KGoLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvMzU4L3JlbGZpbGUvNTc4ODEvOTU3MjQyMy8yZWZjYzU4Ni0zYjU0LTQwMjAtODRjMC1lYjAwMmRkM2I5NWIucGRm",
+      "requested_media_type": "pdf",
+      "accessed_at": "2026-12-22T09:22:23.300078+00:00",
+      "document_date": null,
+      "status": "blocked",
+      "snapshot_file": null,
+      "sha256": null,
+      "review_status": "pending",
+      "error": "HTTP Error 404: Not Found"
+    }
+  ],
+  "raw_artifact_url": "https://github.com/CSLee2291/taipei-community-research/actions/runs/51021127402/artifacts/17531322360"
+}

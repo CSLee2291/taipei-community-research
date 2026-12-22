@@ -1,0 +1,779 @@
+{
+  "schema_version": "1.0.0",
+  "checked_at": "2026-12-22T09:22:52.137636+00:00",
+  "raw_artifact_url": "https://github.com/CSLee2291/taipei-community-research/actions/runs/51021127402/artifacts/17531322360",
+  "raw_manifest_sha256": "c80020c54d030421e74ea37b1fa897b141109df2eef4d667217cb3e71f0a9e0d",
+  "review_status": "pending",
+  "method_zh": "公告第8、9頁及名冊第1–3頁已由代理檢視渲染頁並用PyMuPDF文字／表格抽取；不等同第二位人員覆核。公報只核對檔案、里別與頁數，未轉錄政見。",
+  "village_names": [
+    "日祥里",
+    "日善里",
+    "全德里",
+    "孝德里",
+    "和平里",
+    "和德里",
+    "忠貞里",
+    "忠德里",
+    "保德里",
+    "凌霄里",
+    "頂碩里",
+    "華中里",
+    "新安里",
+    "新和里",
+    "新忠里",
+    "壽德里",
+    "榮德里",
+    "銘德里",
+    "興德里",
+    "錦德里",
+    "雙園里",
+    "騰雲里",
+    "仁德里",
+    "新起里",
+    "西門里",
+    "萬壽里",
+    "青山里",
+    "福星里",
+    "柳鄉里",
+    "福音里",
+    "富民里",
+    "綠堤里",
+    "富福里",
+    "糖廍里",
+    "華江里",
+    "菜園里"
+  ],
+  "election_winners": [
+    {
+      "village_name_zh": "福星里",
+      "elected_name_zh": "李珮妡",
+      "votes_received": 1885,
+      "source_page": 8
+    },
+    {
+      "village_name_zh": "萬壽里",
+      "elected_name_zh": "吳美玟",
+      "votes_received": 1473,
+      "source_page": 8
+    },
+    {
+      "village_name_zh": "西門里",
+      "elected_name_zh": "葉敏惠",
+      "votes_received": 1525,
+      "source_page": 8
+    },
+    {
+      "village_name_zh": "新起里",
+      "elected_name_zh": "陳鴻祥",
+      "votes_received": 3340,
+      "source_page": 8
+    },
+    {
+      "village_name_zh": "菜園里",
+      "elected_name_zh": "蔡蕙而",
+      "votes_received": 3015,
+      "source_page": 8
+    },
+    {
+      "village_name_zh": "青山里",
+      "elected_name_zh": "李昭成",
+      "votes_received": 2401,
+      "source_page": 8
+    },
+    {
+      "village_name_zh": "富民里",
+      "elected_name_zh": "郭姵妤",
+      "votes_received": 1409,
+      "source_page": 8
+    },
+    {
+      "village_name_zh": "福音里",
+      "elected_name_zh": "蔡岳樺",
+      "votes_received": 1630,
+      "source_page": 9
+    },
+    {
+      "village_name_zh": "仁德里",
+      "elected_name_zh": "許淑惠",
+      "votes_received": 2443,
+      "source_page": 9
+    },
+    {
+      "village_name_zh": "富福里",
+      "elected_name_zh": "林韋志",
+      "votes_received": 1373,
+      "source_page": 9
+    },
+    {
+      "village_name_zh": "頂碩里",
+      "elected_name_zh": "溫宗霖",
+      "votes_received": 3449,
+      "source_page": 9
+    },
+    {
+      "village_name_zh": "雙園里",
+      "elected_name_zh": "許惠城",
+      "votes_received": 2418,
+      "source_page": 9
+    },
+    {
+      "village_name_zh": "新忠里",
+      "elected_name_zh": "邱文龍",
+      "votes_received": 1699,
+      "source_page": 9
+    },
+    {
+      "village_name_zh": "新和里",
+      "elected_name_zh": "邱惠雯",
+      "votes_received": 4215,
+      "source_page": 9
+    },
+    {
+      "village_name_zh": "糖廍里",
+      "elected_name_zh": "葉玲瑜",
+      "votes_received": 1431,
+      "source_page": 9
+    },
+    {
+      "village_name_zh": "和平里",
+      "elected_name_zh": "吳淑芬",
+      "votes_received": 3001,
+      "source_page": 9
+    },
+    {
+      "village_name_zh": "綠堤里",
+      "elected_name_zh": "邱郁惠",
+      "votes_received": 1939,
+      "source_page": 9
+    },
+    {
+      "village_name_zh": "華江里",
+      "elected_name_zh": "洪佳君",
+      "votes_received": 3408,
+      "source_page": 9
+    },
+    {
+      "village_name_zh": "柳鄉里",
+      "elected_name_zh": "蔡和韋",
+      "votes_received": 2143,
+      "source_page": 9
+    },
+    {
+      "village_name_zh": "日善里",
+      "elected_name_zh": "蕭進德",
+      "votes_received": 1711,
+      "source_page": 9
+    },
+    {
+      "village_name_zh": "新安里",
+      "elected_name_zh": "郭正中",
+      "votes_received": 2533,
+      "source_page": 9
+    },
+    {
+      "village_name_zh": "忠德里",
+      "elected_name_zh": "施育婷",
+      "votes_received": 2187,
+      "source_page": 9
+    },
+    {
+      "village_name_zh": "孝德里",
+      "elected_name_zh": "李明芬",
+      "votes_received": 1699,
+      "source_page": 9
+    },
+    {
+      "village_name_zh": "和德里",
+      "elected_name_zh": "洪天化",
+      "votes_received": 2520,
+      "source_page": 9
+    },
+    {
+      "village_name_zh": "錦德里",
+      "elected_name_zh": "張菀庭",
+      "votes_received": 2078,
+      "source_page": 9
+    },
+    {
+      "village_name_zh": "全德里",
+      "elected_name_zh": "趙素美",
+      "votes_received": 2036,
+      "source_page": 9
+    },
+    {
+      "village_name_zh": "保德里",
+      "elected_name_zh": "楊美女",
+      "votes_received": 1566,
+      "source_page": 9
+    },
+    {
+      "village_name_zh": "銘德里",
+      "elected_name_zh": "吳啟源",
+      "votes_received": 2351,
+      "source_page": 9
+    },
+    {
+      "village_name_zh": "榮德里",
+      "elected_name_zh": "陳欣漢",
+      "votes_received": 1699,
+      "source_page": 9
+    },
+    {
+      "village_name_zh": "壽德里",
+      "elected_name_zh": "陳志雄",
+      "votes_received": 1581,
+      "source_page": 9
+    },
+    {
+      "village_name_zh": "興德里",
+      "elected_name_zh": "吳政侑",
+      "votes_received": 1392,
+      "source_page": 9
+    },
+    {
+      "village_name_zh": "華中里",
+      "elected_name_zh": "黃世豪",
+      "votes_received": 2169,
+      "source_page": 9
+    },
+    {
+      "village_name_zh": "日祥里",
+      "elected_name_zh": "張宏聖",
+      "votes_received": 2536,
+      "source_page": 9
+    },
+    {
+      "village_name_zh": "忠貞里",
+      "elected_name_zh": "林錫祺",
+      "votes_received": 1694,
+      "source_page": 9
+    },
+    {
+      "village_name_zh": "凌霄里",
+      "elected_name_zh": "游秋蓮",
+      "votes_received": 1765,
+      "source_page": 9
+    },
+    {
+      "village_name_zh": "騰雲里",
+      "elected_name_zh": "李重華",
+      "votes_received": 1622,
+      "source_page": 9
+    }
+  ],
+  "association_roster": [
+    {
+      "roster_number": 1,
+      "source_village_name_zh": "華江里",
+      "association_name_zh": "華江社區發展協會",
+      "term_number": 9,
+      "address_zh": "環河南路二段280巷13號",
+      "source_page": 1
+    },
+    {
+      "roster_number": 2,
+      "source_village_name_zh": "富福里",
+      "association_name_zh": "富福社區發展協會",
+      "term_number": 6,
+      "address_zh": "和平西路三段30巷11號",
+      "source_page": 1
+    },
+    {
+      "roster_number": 3,
+      "source_village_name_zh": "雙園里",
+      "association_name_zh": "雙園社區發展協會",
+      "term_number": 9,
+      "address_zh": "莒光路293號1樓",
+      "source_page": 1
+    },
+    {
+      "roster_number": 4,
+      "source_village_name_zh": "雙園里",
+      "association_name_zh": "堀江町社區發展協會",
+      "term_number": 9,
+      "address_zh": "萬大路110號4樓",
+      "source_page": 1
+    },
+    {
+      "roster_number": 5,
+      "source_village_name_zh": "新忠里",
+      "association_name_zh": "忠恕社區發展協會",
+      "term_number": 10,
+      "address_zh": "中華路二段364巷22弄3號",
+      "source_page": 1
+    },
+    {
+      "roster_number": 6,
+      "source_village_name_zh": "保德里",
+      "association_name_zh": "保德社區發展協會",
+      "term_number": 8,
+      "address_zh": "東園街154巷9弄2號",
+      "source_page": 1
+    },
+    {
+      "roster_number": 7,
+      "source_village_name_zh": "壽德里",
+      "association_name_zh": "萬大社區發展協會",
+      "term_number": 6,
+      "address_zh": "萬大路387巷39號3樓",
+      "source_page": 1
+    },
+    {
+      "roster_number": 8,
+      "source_village_name_zh": "福音里",
+      "association_name_zh": "福音社區發展協會",
+      "term_number": 8,
+      "address_zh": "貴陽街二段82巷20弄2號",
+      "source_page": 1
+    },
+    {
+      "roster_number": 9,
+      "source_village_name_zh": "富民里",
+      "association_name_zh": "艋舺社區發展協會",
+      "term_number": 6,
+      "address_zh": "康定路160號10樓",
+      "source_page": 1
+    },
+    {
+      "roster_number": 10,
+      "source_village_name_zh": "綠堤里",
+      "association_name_zh": "綠堤社區發展協會",
+      "term_number": 8,
+      "address_zh": "環河南路2段175巷3號1樓",
+      "source_page": 1
+    },
+    {
+      "roster_number": 11,
+      "source_village_name_zh": "日祥里",
+      "association_name_zh": "日祥社區發展協會",
+      "term_number": 9,
+      "address_zh": "青年路152巷30號9樓之1",
+      "source_page": 1
+    },
+    {
+      "roster_number": 12,
+      "source_village_name_zh": "和平里",
+      "association_name_zh": "和平社區發展協會",
+      "term_number": 9,
+      "address_zh": "西園路2段198號之一1樓",
+      "source_page": 1
+    },
+    {
+      "roster_number": 13,
+      "source_village_name_zh": "騰雲里",
+      "association_name_zh": "馬場町社區發展協會",
+      "term_number": 5,
+      "address_zh": "水源路195號4樓之4",
+      "source_page": 1
+    },
+    {
+      "roster_number": 14,
+      "source_village_name_zh": "騰雲里",
+      "association_name_zh": "國興水漾社區發展協會",
+      "term_number": 5,
+      "address_zh": "水源路195號7樓之4",
+      "source_page": 1
+    },
+    {
+      "roster_number": 15,
+      "source_village_name_zh": "凌霄里",
+      "association_name_zh": "新國光社區發展協會",
+      "term_number": 4,
+      "address_zh": "國興路36號7樓",
+      "source_page": 2
+    },
+    {
+      "roster_number": 16,
+      "source_village_name_zh": "新和里",
+      "association_name_zh": "青年社區發展協會",
+      "term_number": 4,
+      "address_zh": "中華路2段416巷11-2號",
+      "source_page": 2
+    },
+    {
+      "roster_number": 17,
+      "source_village_name_zh": "新起里",
+      "association_name_zh": "新起社區發展協會",
+      "term_number": 4,
+      "address_zh": "貴陽街2段19號6樓",
+      "source_page": 2
+    },
+    {
+      "roster_number": 18,
+      "source_village_name_zh": "仁德里",
+      "association_name_zh": "好厝邊社區發展協會",
+      "term_number": 4,
+      "address_zh": "西寧南路192之3號",
+      "source_page": 2
+    },
+    {
+      "roster_number": 19,
+      "source_village_name_zh": "新安里",
+      "association_name_zh": "展新社區發展協會",
+      "term_number": 4,
+      "address_zh": "萬大路187巷1弄13號1樓",
+      "source_page": 2
+    },
+    {
+      "roster_number": 20,
+      "source_village_name_zh": "忠貞里",
+      "association_name_zh": "忠貞社區發展協會",
+      "term_number": 4,
+      "address_zh": "青年路106巷26號4樓",
+      "source_page": 2
+    },
+    {
+      "roster_number": 21,
+      "source_village_name_zh": "忠貞里",
+      "association_name_zh": "中正新城社區發展協會",
+      "term_number": 4,
+      "address_zh": "青年路66號4樓之3",
+      "source_page": 2
+    },
+    {
+      "roster_number": 22,
+      "source_village_name_zh": "新忠里",
+      "association_name_zh": "新忠社區發展協會",
+      "term_number": 3,
+      "address_zh": "西藏路125巷15號3樓",
+      "source_page": 2
+    },
+    {
+      "roster_number": 23,
+      "source_village_name_zh": "新和里",
+      "association_name_zh": "新和七普拉斯社區發展協會",
+      "term_number": 2,
+      "address_zh": "中華路2段416巷11-3號",
+      "source_page": 2
+    },
+    {
+      "roster_number": 24,
+      "source_village_name_zh": "忠德里",
+      "association_name_zh": "忠德友善社區發展協會",
+      "term_number": 2,
+      "address_zh": "東園街66巷24弄8號",
+      "source_page": 2
+    },
+    {
+      "roster_number": 25,
+      "source_village_name_zh": "菜園里",
+      "association_name_zh": "菜園社區發展協會",
+      "term_number": 2,
+      "address_zh": "內江街150號2樓",
+      "source_page": 2
+    },
+    {
+      "roster_number": 26,
+      "source_village_name_zh": "孝德里",
+      "association_name_zh": "愛在孝德社區發展協會",
+      "term_number": 3,
+      "address_zh": "德昌街261巷18號1樓",
+      "source_page": 2
+    },
+    {
+      "roster_number": 27,
+      "source_village_name_zh": "糖廍里",
+      "association_name_zh": "糖廍社區發展協會",
+      "term_number": 2,
+      "address_zh": "大理街159巷3號3樓之2",
+      "source_page": 2
+    },
+    {
+      "roster_number": 28,
+      "source_village_name_zh": "西門里",
+      "association_name_zh": "西門社區發展協會",
+      "term_number": 1,
+      "address_zh": "成都路60之1號",
+      "source_page": 2
+    },
+    {
+      "roster_number": 29,
+      "source_village_name_zh": "壽德里",
+      "association_name_zh": "壽德社區發展協會",
+      "term_number": 1,
+      "address_zh": "長泰街45號",
+      "source_page": 2
+    },
+    {
+      "roster_number": 30,
+      "source_village_name_zh": "日祥里",
+      "association_name_zh": "南一社區發展協會",
+      "term_number": 1,
+      "address_zh": "青年路152巷37號4樓之1",
+      "source_page": 3
+    },
+    {
+      "roster_number": 31,
+      "source_village_name_zh": "全德里",
+      "association_name_zh": "全德家園社區發展協會",
+      "term_number": 1,
+      "address_zh": "德昌街19號1樓",
+      "source_page": 3
+    },
+    {
+      "roster_number": 32,
+      "source_village_name_zh": "錦德里",
+      "association_name_zh": "我愛加蚋錦德社區發展協會",
+      "term_number": 1,
+      "address_zh": "西園路2段281巷30-3號9樓之1",
+      "source_page": 3
+    }
+  ],
+  "bulletins": [
+    {
+      "source_key": "bulletin-001",
+      "village_name_zh": "仁德里",
+      "page_count": 2,
+      "content_review_status": "pending",
+      "policy_transcription_status": "not_started"
+    },
+    {
+      "source_key": "bulletin-002",
+      "village_name_zh": "保德里",
+      "page_count": 2,
+      "content_review_status": "pending",
+      "policy_transcription_status": "not_started"
+    },
+    {
+      "source_key": "bulletin-003",
+      "village_name_zh": "全德里",
+      "page_count": 2,
+      "content_review_status": "pending",
+      "policy_transcription_status": "not_started"
+    },
+    {
+      "source_key": "bulletin-004",
+      "village_name_zh": "凌霄里",
+      "page_count": 2,
+      "content_review_status": "pending",
+      "policy_transcription_status": "not_started"
+    },
+    {
+      "source_key": "bulletin-005",
+      "village_name_zh": "和平里",
+      "page_count": 2,
+      "content_review_status": "pending",
+      "policy_transcription_status": "not_started"
+    },
+    {
+      "source_key": "bulletin-006",
+      "village_name_zh": "和德里",
+      "page_count": 2,
+      "content_review_status": "pending",
+      "policy_transcription_status": "not_started"
+    },
+    {
+      "source_key": "bulletin-007",
+      "village_name_zh": "壽德里",
+      "page_count": 2,
+      "content_review_status": "pending",
+      "policy_transcription_status": "not_started"
+    },
+    {
+      "source_key": "bulletin-008",
+      "village_name_zh": "孝德里",
+      "page_count": 2,
+      "content_review_status": "pending",
+      "policy_transcription_status": "not_started"
+    },
+    {
+      "source_key": "bulletin-009",
+      "village_name_zh": "富民里",
+      "page_count": 2,
+      "content_review_status": "pending",
+      "policy_transcription_status": "not_started"
+    },
+    {
+      "source_key": "bulletin-010",
+      "village_name_zh": "富福里",
+      "page_count": 2,
+      "content_review_status": "pending",
+      "policy_transcription_status": "not_started"
+    },
+    {
+      "source_key": "bulletin-011",
+      "village_name_zh": "忠德里",
+      "page_count": 2,
+      "content_review_status": "pending",
+      "policy_transcription_status": "not_started"
+    },
+    {
+      "source_key": "bulletin-012",
+      "village_name_zh": "忠貞里",
+      "page_count": 2,
+      "content_review_status": "pending",
+      "policy_transcription_status": "not_started"
+    },
+    {
+      "source_key": "bulletin-013",
+      "village_name_zh": "新和里",
+      "page_count": 2,
+      "content_review_status": "pending",
+      "policy_transcription_status": "not_started"
+    },
+    {
+      "source_key": "bulletin-014",
+      "village_name_zh": "新安里",
+      "page_count": 2,
+      "content_review_status": "pending",
+      "policy_transcription_status": "not_started"
+    },
+    {
+      "source_key": "bulletin-015",
+      "village_name_zh": "新忠里",
+      "page_count": 2,
+      "content_review_status": "pending",
+      "policy_transcription_status": "not_started"
+    },
+    {
+      "source_key": "bulletin-016",
+      "village_name_zh": "新起里",
+      "page_count": 2,
+      "content_review_status": "pending",
+      "policy_transcription_status": "not_started"
+    },
+    {
+      "source_key": "bulletin-017",
+      "village_name_zh": "日善里",
+      "page_count": 2,
+      "content_review_status": "pending",
+      "policy_transcription_status": "not_started"
+    },
+    {
+      "source_key": "bulletin-018",
+      "village_name_zh": "日祥里",
+      "page_count": 2,
+      "content_review_status": "pending",
+      "policy_transcription_status": "not_started"
+    },
+    {
+      "source_key": "bulletin-019",
+      "village_name_zh": "柳鄉里",
+      "page_count": 2,
+      "content_review_status": "pending",
+      "policy_transcription_status": "not_started"
+    },
+    {
+      "source_key": "bulletin-020",
+      "village_name_zh": "榮德里",
+      "page_count": 2,
+      "content_review_status": "pending",
+      "policy_transcription_status": "not_started"
+    },
+    {
+      "source_key": "bulletin-021",
+      "village_name_zh": "福星里",
+      "page_count": 2,
+      "content_review_status": "pending",
+      "policy_transcription_status": "not_started"
+    },
+    {
+      "source_key": "bulletin-022",
+      "village_name_zh": "福音里",
+      "page_count": 2,
+      "content_review_status": "pending",
+      "policy_transcription_status": "not_started"
+    },
+    {
+      "source_key": "bulletin-023",
+      "village_name_zh": "糖廍里",
+      "page_count": 2,
+      "content_review_status": "pending",
+      "policy_transcription_status": "not_started"
+    },
+    {
+      "source_key": "bulletin-024",
+      "village_name_zh": "綠堤里",
+      "page_count": 2,
+      "content_review_status": "pending",
+      "policy_transcription_status": "not_started"
+    },
+    {
+      "source_key": "bulletin-025",
+      "village_name_zh": "興德里",
+      "page_count": 2,
+      "content_review_status": "pending",
+      "policy_transcription_status": "not_started"
+    },
+    {
+      "source_key": "bulletin-026",
+      "village_name_zh": "菜園里",
+      "page_count": 2,
+      "content_review_status": "pending",
+      "policy_transcription_status": "not_started"
+    },
+    {
+      "source_key": "bulletin-027",
+      "village_name_zh": "華中里",
+      "page_count": 2,
+      "content_review_status": "pending",
+      "policy_transcription_status": "not_started"
+    },
+    {
+      "source_key": "bulletin-028",
+      "village_name_zh": "華江里",
+      "page_count": 2,
+      "content_review_status": "pending",
+      "policy_transcription_status": "not_started"
+    },
+    {
+      "source_key": "bulletin-029",
+      "village_name_zh": "萬壽里",
+      "page_count": 2,
+      "content_review_status": "pending",
+      "policy_transcription_status": "not_started"
+    },
+    {
+      "source_key": "bulletin-030",
+      "village_name_zh": "西門里",
+      "page_count": 2,
+      "content_review_status": "pending",
+      "policy_transcription_status": "not_started"
+    },
+    {
+      "source_key": "bulletin-031",
+      "village_name_zh": "銘德里",
+      "page_count": 2,
+      "content_review_status": "pending",
+      "policy_transcription_status": "not_started"
+    },
+    {
+      "source_key": "bulletin-032",
+      "village_name_zh": "錦德里",
+      "page_count": 2,
+      "content_review_status": "pending",
+      "policy_transcription_status": "not_started"
+    },
+    {
+      "source_key": "bulletin-033",
+      "village_name_zh": "雙園里",
+      "page_count": 2,
+      "content_review_status": "pending",
+      "policy_transcription_status": "not_started"
+    },
+    {
+      "source_key": "bulletin-034",
+      "village_name_zh": "青山里",
+      "page_count": 2,
+      "content_review_status": "pending",
+      "policy_transcription_status": "not_started"
+    },
+    {
+      "source_key": "bulletin-035",
+      "village_name_zh": "頂碩里",
+      "page_count": 2,
+      "content_review_status": "pending",
+      "policy_transcription_status": "not_started"
+    },
+    {
+      "source_key": "bulletin-036",
+      "village_name_zh": "騰雲里",
+      "page_count": 2,
+      "content_review_status": "pending",
+      "policy_transcription_status": "not_started"
+    }
+  ],
+  "city_resource_identical_to_history": true,
+  "city_source_record_count": 371,
+  "city_wanhua_record_count": 31
+}
