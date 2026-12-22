@@ -1,0 +1,81 @@
+name: Validate Source Refresh
+
+# Offline validation only. No scheduled or event-triggered research collection.
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: source-refresh-validation-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    if: github.event_name != 'pull_request' || github.event.pull_request.number == 19
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22.13.0'
+          cache: npm
+          cache-dependency-path: dashboard/package-lock.json
+      - name: Validate source refresh, schemas, draft isolation and reproducibility
+        env:
+          LOGS: ${{ runner.temp }}/refresh-validation
+        run: |
+          set -euo pipefail
+          mkdir -p "$LOGS"
+          python --version | tee "$LOGS/python-version.log"
+          node --version | tee "$LOGS/node-version.log"
+          python -m pip install -r research/requirements-election2026.txt
+          python research/scripts/refresh-20261222.py --check | tee "$LOGS/source-refresh.log"
+          python research/scripts/validate-election2026.py | tee "$LOGS/election-validator.log"
+          python -m unittest discover -s research/tests -p test_election2026.py -v 2>&1 | tee "$LOGS/tests.log"
+          python -m compileall -q research/scripts research/tests
+          node research/scripts/check-markdown-links.mjs | tee "$LOGS/markdown.log"
+          node research/scripts/validate-data-layer.mjs | tee "$LOGS/legacy-before.log"
+          node research/scripts/export-data-layer-json.mjs --check | tee "$LOGS/parity-before.log"
+          node research/scripts/build-wanhua-database.mjs | tee "$LOGS/profile-build.log"
+          node research/scripts/build-community-activities.mjs | tee "$LOGS/approval-build.log"
+          node research/scripts/validate-data-layer.mjs | tee "$LOGS/legacy-after.log"
+          node research/scripts/export-data-layer-json.mjs --check | tee "$LOGS/parity-after.log"
+          node research/scripts/build-static-site.mjs | tee "$LOGS/website.log"
+          python research/scripts/refresh-20261222.py --check
+          git diff --check
+          git diff --exit-code HEAD
+      - name: Install dashboard dependencies
+        working-directory: dashboard
+        run: npm ci
+      - name: Test dashboard
+        working-directory: dashboard
+        run: npm test
+      - name: Lint dashboard
+        working-directory: dashboard
+        run: npm run lint
+      - name: Build dashboard separately
+        working-directory: dashboard
+        run: npm run build
+      - name: Check final tracked diff
+        run: git diff --exit-code HEAD
+      - name: Preserve validation logs
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: source-refresh-validation-${{ github.run_id }}
+          path: ${{ runner.temp }}/refresh-validation
+          retention-days: 14
+          if-no-files-found: error

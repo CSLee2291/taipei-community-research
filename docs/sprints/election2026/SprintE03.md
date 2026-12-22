@@ -1,6 +1,6 @@
 # Sprint E03：官方選果與公報封存
 
-規格日期：2026-12-21。狀態：規格已備妥；未執行、未完成。
+規格日期：2026-12-21。2026-12-22狀態：來源更新部分進行，公告與36份公報原檔已取得；逐頁人審、授權及長期封存待完成，不宣稱Sprint驗收完成。
 
 ## 1. 目標（Objective）
 
@@ -8,7 +8,7 @@
 
 ## 2. 依賴（Dependencies）
 
-E02；官方索引不等於逐里證據。
+E02；官方索引不等於逐里證據。來源更新授權不代替未完成的人工門檻。
 
 ## 3. 資料來源（Data sources）
 
@@ -24,7 +24,7 @@ E02；官方索引不等於逐里證據。
 
 ## 6. 驗收條件（Acceptance criteria）
 
-逐里有當年正式選果與公報或明確缺件；PDF實際頁面核對；索引不升格verified_snapshot。
+逐里有當年正式選果與公報或明確缺件；PDF實際頁面核對；索引與downloaded_pending_review不升格verified_snapshot。
 
 ## 7. 驗證指令（Validation commands）
 
@@ -42,6 +42,6 @@ Python以3.12為基準；先安裝`research/requirements-election2026.txt`。結
 
 ## 9. 停止條件（Stop conditions）
 
-年份錯誤、原件不可取、PDF損壞或授權未明即停止該件，不改用新聞推定。
+年份錯誤、原件不可取、PDF損壞或授權未明即停止正式發布該件，不改用新聞推定。已取得未審原件與metadata可保存供覆核，不當研究完成。
 
 回到[本研究Sprint索引](README.md)。
