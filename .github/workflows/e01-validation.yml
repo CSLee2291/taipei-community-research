@@ -1,0 +1,102 @@
+name: E01 Full Checkout Validation
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: e01-validation-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    if: >-
+      (github.event_name == 'pull_request' &&
+       github.event.pull_request.number == 18 &&
+       github.event.pull_request.head.repo.full_name == github.repository &&
+       github.head_ref == 'agent/research-v2-election2026') ||
+      (github.event_name == 'workflow_dispatch' &&
+       github.ref == 'refs/heads/agent/research-v2-election2026')
+    name: Python 3.12 and complete E01 validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out exact research branch commit
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: '22.13.0'
+          cache: npm
+          cache-dependency-path: dashboard/package-lock.json
+      - name: Execute every E01 validation command and preserve exit codes
+        id: validation
+        run: python research/scripts/run-e01-validation.py --allow-generated-at-fix
+      - name: Upload exact commands and validation logs
+        if: always() && steps.validation.outputs.log_directory != ''
+        uses: actions/upload-artifact@v7
+        with:
+          name: e01-validation-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ steps.validation.outputs.log_directory }}
+          retention-days: 14
+          if-no-files-found: error
+
+  repair-timestamp:
+    # Temporary one-time repair, limited to PR #18 and its exact head commit.
+    # Remove this job after the generated file is committed; never merge here.
+    needs: validate
+    if: >-
+      github.event_name == 'pull_request' &&
+      github.event.pull_request.number == 18 &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.head_ref == 'agent/research-v2-election2026'
+    name: Commit only the validated deterministic timestamp correction
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22.13.0'
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Regenerate, verify all protected records, and commit to the same branch
+        env:
+          TARGET_BRANCH: agent/research-v2-election2026
+        run: |
+          set -euo pipefail
+          expected_head=$(git rev-parse HEAD)
+          python -m pip install -r research/requirements-election2026.txt
+          node research/scripts/build-community-activities.mjs
+          python research/scripts/run-e01-validation.py --check-preservation --allow-generated-at-fix
+          git diff --check
+          git diff -- data/json/CommunityActivities.json
+          remote_head=$(git ls-remote origin "refs/heads/$TARGET_BRANCH" | cut -f1)
+          test "$remote_head" = "$expected_head"
+          if git diff --quiet -- data/json/CommunityActivities.json; then
+            echo 'No timestamp repair needed; no commit or push performed.'
+            exit 0
+          fi
+          git add -- data/json/CommunityActivities.json
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'fix(e01): synchronize approved-program generated_at with existing builder'
+          git diff --exit-code HEAD
+          git push origin "HEAD:refs/heads/$TARGET_BRANCH"
+          echo "FIX_COMMIT=$(git rev-parse HEAD)"
